@@ -1,0 +1,25 @@
+---
+interface Props {
+	pluginId: string;
+	label?: string;
+}
+const { pluginId, label = 'Install in Obsidian' } = Astro.props;
+---
+
+<a class="install-button" href={`obsidian://show-plugin?id=${pluginId}`}>{label}</a>
+
+<style>
+	.install-button {
+		display: inline-block;
+		padding: 0.75rem 1.5rem;
+		border-radius: 0.5rem;
+		background: var(--site-accent);
+		color: #fff;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.install-button:hover,
+	.install-button:focus-visible {
+		filter: brightness(1.1);
+	}
+</style>

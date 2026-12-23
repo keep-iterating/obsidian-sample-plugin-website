@@ -4,5 +4,11 @@
     "description": "Collapses repeated spaces in the current note.",
     "before": "Hello    world,  this   is  spaced.",
     "after": "Hello world, this is spaced."
+  },
+  {
+    "title": "Tidy trailing whitespace",
+    "description": "Strips trailing spaces and tabs from every line outside code blocks.",
+    "before": "First line   \nSecond line\t\nThird line",
+    "after": "First line\nSecond line\nThird line"
   }
 ]

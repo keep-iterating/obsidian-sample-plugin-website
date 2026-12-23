@@ -1,14 +1,6 @@
 @import '@fontsource-variable/inter';
 
+/* Accent colours are not set here. They come from site.config.json via src/lib/theme.ts. */
 :root {
 	--sl-font: 'Inter Variable', system-ui, sans-serif;
-	--sl-color-accent: #7c3aed;
-	--sl-color-accent-high: #5b21b6;
-	--sl-color-accent-low: #ede9fe;
-}
-
-:root[data-theme='dark'] {
-	--sl-color-accent: #a78bfa;
-	--sl-color-accent-high: #ddd6fe;
-	--sl-color-accent-low: #3b1d78;
 }

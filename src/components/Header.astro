@@ -1,0 +1,62 @@
+---
+import { withBase } from '../lib/site';
+import { loadPlugin, loadShowcase } from '../lib/data';
+
+const plugin = loadPlugin();
+const hasShowcase = loadShowcase().length > 0;
+---
+
+<header class="site-header">
+	<a class="brand" href={withBase('/')}>
+		<img src={withBase('/logo.svg')} alt="" width="28" height="28" />
+		<span>{plugin.name}</span>
+	</a>
+	<nav aria-label="Main">
+		<ul>
+			<li><a href="#features">Features</a></li>
+			{hasShowcase && <li><a href="#showcase">Showcase</a></li>}
+			<li><a href="#install">Install</a></li>
+			<li><a href={withBase('/docs/')}>Docs</a></li>
+			{plugin.fundingUrl && <li><a href={plugin.fundingUrl} rel="noopener">Sponsor</a></li>}
+		</ul>
+	</nav>
+</header>
+
+<style>
+	.site-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		padding: 1rem 1.5rem;
+		border-bottom: 1px solid var(--site-line);
+		max-width: 72rem;
+		margin: 0 auto;
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 700;
+		color: var(--site-strong);
+		text-decoration: none;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	nav a {
+		color: var(--site-muted);
+		text-decoration: none;
+	}
+	nav a:hover,
+	nav a:focus-visible {
+		color: var(--site-strong);
+		text-decoration: underline;
+	}
+</style>

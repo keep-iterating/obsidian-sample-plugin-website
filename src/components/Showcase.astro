@@ -1,0 +1,81 @@
+---
+import type { ShowcaseItem } from '../lib/data';
+
+interface Props {
+	items: ShowcaseItem[];
+}
+const { items } = Astro.props;
+---
+
+{
+	items.length > 0 && (
+		<section id="showcase" aria-labelledby="showcase-heading">
+			<h2 id="showcase-heading">Showcase</h2>
+			<div class="grid">
+				{items.map((item) => (
+					<article>
+						<h3>{item.title}</h3>
+						<p>{item.description}</p>
+						<div class="pair">
+							<figure>
+								<figcaption>Before</figcaption>
+								<pre><code>{item.before}</code></pre>
+							</figure>
+							<figure>
+								<figcaption>After</figcaption>
+								<pre><code>{item.after}</code></pre>
+							</figure>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+		gap: 1.5rem;
+	}
+	article {
+		padding: 1.25rem;
+		border: 1px solid var(--site-line);
+		border-radius: 0.75rem;
+		background: var(--site-surface);
+	}
+	h3 {
+		margin: 0 0 0.25rem;
+	}
+	article > p {
+		margin: 0 0 1rem;
+		color: var(--site-muted);
+	}
+	.pair {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: 0.75rem;
+	}
+	figure {
+		margin: 0;
+	}
+	figcaption {
+		font-size: 0.75rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--site-muted);
+		margin-bottom: 0.25rem;
+	}
+	pre {
+		margin: 0;
+		padding: 0.75rem;
+		border-radius: 0.5rem;
+		background: var(--site-bg);
+		border: 1px solid var(--site-line);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		font-size: 0.875rem;
+	}
+</style>
