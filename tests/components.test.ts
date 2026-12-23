@@ -3,7 +3,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import Footer from '../src/components/Footer.astro';
 import Header from '../src/components/Header.astro';
 import Showcase from '../src/components/Showcase.astro';
-import { loadPlugin, loadShowcase } from '../src/lib/data';
+import { loadPlugin } from '../src/lib/data';
+
+// Inline data, so these tests still pass after `npm run setup` replaces the demo fixtures.
+const ITEMS = [
+	{ title: 'Remove extra spaces', description: 'Collapses spaces.', before: 'a   b', after: 'a b' },
+];
 
 afterEach(() => {
 	vi.doUnmock('../src/lib/data');
@@ -18,7 +23,7 @@ async function render(component: unknown, props?: Record<string, unknown>) {
 
 describe('Showcase', () => {
 	it('renders items', async () => {
-		const html = await render(Showcase, { items: loadShowcase() });
+		const html = await render(Showcase, { items: ITEMS });
 		expect(html).toContain('id="showcase"');
 		expect(html).toContain('Remove extra spaces');
 	});
@@ -39,16 +44,16 @@ describe('Header', () => {
 
 	it('shows Sponsor only when fundingUrl is set', async () => {
 		const base = loadPlugin();
-		const without = await headerWith(base, loadShowcase());
+		const without = await headerWith(base, ITEMS);
 		expect(without).not.toContain('Sponsor');
-		const withFunding = await headerWith({ ...base, fundingUrl: 'https://example.com/sponsor' }, loadShowcase());
+		const withFunding = await headerWith({ ...base, fundingUrl: 'https://example.com/sponsor' }, ITEMS);
 		expect(withFunding).toContain('href="https://example.com/sponsor"');
 		expect(withFunding).toContain('Sponsor');
 	});
 
 	it('omits the Showcase nav item when there is no showcase', async () => {
 		expect(await headerWith(loadPlugin(), [])).not.toContain('#showcase');
-		expect(await headerWith(loadPlugin(), loadShowcase())).toContain('#showcase');
+		expect(await headerWith(loadPlugin(), ITEMS)).toContain('#showcase');
 	});
 
 	it('always lists the other nav items', async () => {
