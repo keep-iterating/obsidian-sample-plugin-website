@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLlmsTxt from 'starlight-llms-txt';
-import { themeCss } from './src/lib/theme.ts';
+import { themeCss } from './src/lib/theme.mjs';
 
 const config = JSON.parse(readFileSync(new URL('./site.config.json', import.meta.url), 'utf8'));
 const customDomain = config.customDomain?.trim();
