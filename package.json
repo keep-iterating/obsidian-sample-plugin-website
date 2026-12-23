@@ -21,6 +21,6 @@
 	},
 	"devDependencies": {
 		"obsidian-plugin-workflows": "github:keep-iterating/obsidian-plugin-workflows#v1",
-		"vitest": "^4.0.0"
+		"vitest": "^5.1.2"
 	}
 }
