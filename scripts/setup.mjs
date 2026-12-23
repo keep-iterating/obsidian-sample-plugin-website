@@ -40,6 +40,7 @@ try {
 Done. ${title} is set up.
 
 Next:
+  - Fill in the \`links\` (issues, Discord, Reddit) in site.config.json. Empty links are hidden.
   - In ${owner}/${repo}, open Settings > Pages and set the source to "GitHub Actions".
   - Push to main. deploy.yml builds and publishes the site.
   - Connect your plugin repository's release sync to this repo. Its setup

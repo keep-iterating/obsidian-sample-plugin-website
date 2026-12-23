@@ -54,7 +54,7 @@ function writePlaceholders(root, { title, owner, repo }, siteUrl) {
 	mkdirSync(docs, { recursive: true });
 	writeFileSync(
 		join(docs, 'index.md'),
-		`---\ntitle: ${title}\ndescription: Documentation for ${title}.\n---\n\nThis page is a placeholder. The real documentation is synced here from the plugin repository on its first release.\n`,
+		`---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(`Documentation for ${title}.`)}\n---\n\nThis page is a placeholder. The real documentation is synced here from the plugin repository on its first release.\n`,
 	);
 }
 
@@ -79,8 +79,15 @@ export function applySiteSetup(root, answers) {
 		base: customDomain ? '/' : `/${answers.repo}`,
 		customDomain,
 	});
+	// Links that point at the template's own repos would be wrong for the new site.
+	const links = Object.fromEntries(
+		Object.entries(config.links ?? {}).map(([key, url]) => [
+			key,
+			typeof url === 'string' && url.includes('github.com/keep-iterating') ? '' : url,
+		]),
+	);
 	config.links = {
-		...config.links,
+		...links,
 		author: `https://github.com/${answers.owner}`,
 	};
 	writeJson(configPath, config);

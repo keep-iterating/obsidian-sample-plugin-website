@@ -46,7 +46,7 @@ describe('applySiteSetup', () => {
 		expect(plugin.version).toMatch(/^\d+\.\d+\.\d+/);
 		expect(plugin.websiteUrl).toBe('https://o.github.io/tidy-links-website');
 		expect(JSON.parse(read('src/generated/showcase.json'))).toEqual([]);
-		expect(read('src/content/docs/docs/index.md')).toMatch(/^---\ntitle: Tidy Links\n/);
+		expect(read('src/content/docs/docs/index.md')).toMatch(/^---\ntitle: "Tidy Links"\n/);
 		expect(existsSync(join(dir, 'src/content/docs/docs/changelog.md'))).toBe(false);
 	});
 
@@ -56,6 +56,20 @@ describe('applySiteSetup', () => {
 		expect(existsSync(join(dir, 'scripts'))).toBe(false);
 		expect(existsSync(join(dir, 'tests', 'setup.test.ts'))).toBe(false);
 		expect(existsSync(join(dir, 'src/content/docs/_README.md'))).toBe(true);
+	});
+
+	it('quotes the title in placeholder frontmatter', () => {
+		applySiteSetup(dir, { ...answers, title: 'Tidy: Links #1' });
+		const index = read('src/content/docs/docs/index.md');
+		expect(index).toContain('title: "Tidy: Links #1"');
+		expect(index).toContain('description: "Documentation for Tidy: Links #1."');
+	});
+
+	it('clears links that point at the template repos', () => {
+		applySiteSetup(dir, answers);
+		const { links } = JSON.parse(read('site.config.json'));
+		expect(links.issues).toBe('');
+		expect(links.author).toBe('https://github.com/o');
 	});
 
 	it('rejects an invalid custom domain', () => {
