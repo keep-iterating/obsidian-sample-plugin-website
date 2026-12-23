@@ -9,4 +9,4 @@ jobs:
     checks:
         permissions:
             contents: read
-        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/website-checks.yml@main
+        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/website-checks.yml@v1

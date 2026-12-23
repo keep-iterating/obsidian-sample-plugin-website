@@ -17,4 +17,4 @@ jobs:
             pages: write
             id-token: write
             contents: read
-        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/website-deploy.yml@main
+        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/website-deploy.yml@v1
