@@ -1,0 +1,14 @@
+{
+	"site": "https://keep-iterating.github.io",
+	"base": "/obsidian-sample-plugin-website",
+	"customDomain": "",
+	"title": "Template Demo",
+	"tagline": "A demo plugin that shows how this template fits together.",
+	"colors": { "accent": "#7c3aed", "accentDark": "#a78bfa" },
+	"links": {
+		"discord": "",
+		"reddit": "",
+		"issues": "https://github.com/keep-iterating/obsidian-sample-plugin/issues",
+		"author": "https://github.com/keep-iterating"
+	}
+}
